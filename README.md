@@ -19,7 +19,21 @@ DeployPE 把「进 PE 装系统」到「首次进桌面免手动点下一步」�
 7. **引导修复与兜底**：调用 `bcdboot` 重建引导；UEFI 模式下同步复制 `\EFI\Boot\bootx64.efi`，防止部分主板 NVRAM 丢失后找不到引导。
 8. **写入防重装标记 + 切换一次性固件启动项**：先写 `DeployDone.flag`（步骤 8.6，故意放在改固件项之前，防止部分主板调用 `bcdedit` 卡死导致标记丢失），再调用 `bcdedit {fwbootmgr} bootsequence` 把下一次启动指向新系统硬盘，然后输出日志并自动倒计时重启。
 
-## 二、进 PE 防重装与二次确认机制
+## 二、项目界面展示
+
+| 主界面：Win10/Win11 一键切换 | 自动扫描硬盘并排除 PE 启动盘 |
+|---|---|
+| ![DeployPE 主界面](https://img.withrain.com/i/2026/09/07/vq2p51-0.webp) | ![DeployPE 自动扫描部署目标盘](https://img.withrain.com/i/2026/09/07/vxctpz-0.webp) |
+
+| 确认目标硬盘与数据清空警告 | 部署进行中（实时步骤与解压进度） |
+|---|---|
+| ![DeployPE 确认目标硬盘弹窗](https://img.withrain.com/i/2026/09/07/vq3omi-0.webp) | ![DeployPE 部署进行中](https://img.withrain.com/i/2026/09/07/vxct42-0.webp) |
+
+| 系统解压完成（100%） | 部署完成并倒计时自动重启 |
+|---|---|
+| ![DeployPE 部署进度 100%](https://img.withrain.com/i/2026/09/07/vxcxau-0.webp) | ![DeployPE 部署完成倒计时自动重启](https://img.withrain.com/i/2026/09/07/vq45kk-0.webp) |
+
+## 三、进 PE 防重装与二次确认机制
 
 如果装完系统重启时忘拔 U 盘，或者同一天不小心又进了 PE，DeployPE 会主动拦下来，避免把刚装好的系统再格一遍：
 
@@ -33,7 +47,7 @@ DeployPE 把「进 PE 装系统」到「首次进桌面免手动点下一步」�
   - **第一层弹窗（带倒计时）**：提示今日已部署完成。选「否」或倒计时结束，直接走 `RebootToHdd` 切回硬盘重启进新系统；
   - **第二层二次确认弹窗**：只有第一层点「是」时，才会弹出「是否仍要重装?」，再次点击「是」才真正放行重装流程。
 
-## 三、设置固件启动项（`bcdedit` 逻辑）
+## 四、设置固件启动项（`bcdedit` 逻辑）
 
 UEFI 模式下，`:set_fwbootnext` 与 `RebootToHdd` 的逻辑一致，核心原则是**只改下一次启动，不破坏用户原本的持久启动顺序**：
 
@@ -43,7 +57,7 @@ UEFI 模式下，`:set_fwbootnext` 与 `RebootToHdd` 的逻辑一致，核心原
 - BIOS 模式自动跳过固件项步骤；
 - 重启优先调用 `wpeutil.exe reboot`，失败时回退 `shutdown.exe /r /t 0`。
 
-## 四、选盘策略与分区参数
+## 五、选盘策略与分区参数
 
 ### 选盘优先级（GUI 与 CMD 兜底同规则）
 
@@ -59,12 +73,12 @@ UEFI 模式下，`:set_fwbootnext` 与 `RebootToHdd` 的逻辑一致，核心原
 | 512GB ~ 1TB | 系统盘 `307,208 MB` + 1 个数据盘 |
 | > 1TB | 系统盘 `307,208 MB` + 2 个等分数据盘 |
 
-## 五、GUI 与 CMD 双通道
+## 六、GUI 与 CMD 双通道
 
 - **GUI 通道（主入口）**：AutoHotkey 界面负责选盘展示、防重装双层确认与倒计时，并通过 `DP_GUI`、`DP_OS`、`DP_DISK_INDEX`、`DP_AUTO_REBOOT`、`DP_COMPUTERNAME`、`DP_USB_DRIVE`、`DP_LOG`、`DP_APPLY_LOG`、`DP_EXITCODE_FILE` 等环境变量把参数传给底层脚本。
 - **CMD 兜底通道**：无 GUI 直接调用 `DeployPE.cmd` 时，会读取 `config.ini` 并进入 `:safety_gate` 倒计时确认门禁，同样执行与 GUI 一致的选盘与防重装安全规则。
 
-## 六、仓库目录与版本沿革
+## 七、仓库目录与版本沿革
 
 本仓库**仅包含当前发布版源码、配置模板、测试与文档**，不包含编译后的 `.exe` / `.dll`、历史备份目录或 Windows 系统镜像。
 
