@@ -1,0 +1,29 @@
+DeployPE 选盘回归  20261214133408
+
+== 层判定 ==
+PASS  NVMe(17/0) -> tier=2 nvme=1
+PASS  SATA SSD(11/0) -> tier=2 nvme=0
+PASS  HDD(11/1) -> tier=0 nvme=0
+PASS  探测失败 -> tier=0（并入 HDD 层）
+
+== SATA / NVMe 三分支 ==
+PASS  SATA 512 < NVMe 1T -> 选 SATA
+PASS  SATA 1T > NVMe 512 -> 选 NVMe
+PASS  容量相等 -> 选 NVMe
+
+== 同层取小 / 旧行为回归 ==
+PASS  双 NVMe -> 取小
+PASS  双 SATA SSD -> 取小
+PASS  SSD 优先于 HDD
+PASS  纯 HDD -> 取大（旧行为不变）
+PASS  未知与 HDD 同层 -> 取大（本轮修复）
+
+== 边界 ==
+PASS  单盘 -> 自身
+PASS  同容量双 NVMe -> 稳定取首个
+
+== 与生产源码一致性（防漂移）==
+      比对源: D:\桌面\PE自动化安装工具\tests\..\DeployPE_GUI_v4.19.ahk
+PASS  生产源码特征串齐全（6/6）
+
+结果: 失败 0 项
