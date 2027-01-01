@@ -21,17 +21,15 @@ DeployPE 把「进 PE 装系统」到「首次进桌面免手动点下一步」�
 
 ## 二、项目界面展示
 
-| 主界面：Win10/Win11 一键切换 | 自动扫描硬盘并排除 PE 启动盘 |
-|---|---|
-| ![DeployPE 主界面](https://img.withrain.com/i/2026/09/07/vq2p51-0.webp) | ![DeployPE 自动扫描部署目标盘](https://img.withrain.com/i/2026/09/07/vxctpz-0.webp) |
+> 说明：以下为同套发布线 UI 真实截图（2026-11-01 实拍，窗口标题显示基线 `v4.13a`；当前开源发布版 `v4.19` 延续同一界面布局，并在选盘与防重装逻辑上完成了与 CMD 兜底通道的对齐）。
 
-| 确认目标硬盘与数据清空警告 | 部署进行中（实时步骤与解压进度） |
+| 部署准备主界面（自动排除 PE / 32GB 以下盘） | 确认部署警告弹窗（10 秒倒计时 / 手动接管） |
 |---|---|
-| ![DeployPE 确认目标硬盘弹窗](https://img.withrain.com/i/2026/09/07/vq3omi-0.webp) | ![DeployPE 部署进行中](https://img.withrain.com/i/2026/09/07/vxct42-0.webp) |
+| ![DeployPE 部署准备主界面](https://img.withrain.com/i/2027/01/01/12vum1u-0.webp) | ![DeployPE 确认部署弹窗](https://img.withrain.com/i/2027/01/01/12vuojl-0.webp) |
 
-| 系统解压完成（100%） | 部署完成并倒计时自动重启 |
+| 部署进行中（12 步实时清单，含「设置固件启动项」） | 部署完成并 10 秒倒计时自动重启 |
 |---|---|
-| ![DeployPE 部署进度 100%](https://img.withrain.com/i/2026/09/07/vxcxau-0.webp) | ![DeployPE 部署完成倒计时自动重启](https://img.withrain.com/i/2026/09/07/vq45kk-0.webp) |
+| ![DeployPE 部署进行中](https://img.withrain.com/i/2027/01/01/12vuu8w-0.webp) | ![DeployPE 部署完成自动重启](https://img.withrain.com/i/2027/01/01/12vuz2a-0.webp) |
 
 ## 三、进 PE 防重装与二次确认机制
 
